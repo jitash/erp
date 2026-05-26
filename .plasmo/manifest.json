@@ -1,0 +1,59 @@
+{
+  "icons": {
+    "16": "./gen-assets/icon16.png",
+    "48": "./gen-assets/icon48.png",
+    "128": "./gen-assets/icon128.png"
+  },
+  "manifest_version": 3,
+  "action": {
+    "default_title": "1688→拼多多 ERP（点击注入/刷新悬浮按钮）"
+  },
+  "version": "1.1.2",
+  "name": "1688→拼多多 ERP",
+  "description": "从1688采集商品，一键填充到拼多多发布页",
+  "author": "jitash",
+  "homepage_url": "https://github.com/jitash/plugin-erp",
+  "background": {
+    "service_worker": "../src/background.ts",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.pinduoduo.com/*"
+      ],
+      "js": [
+        "../src/contents/pinduoduo.ts"
+      ],
+      "css": [
+        "../src/content/shared-panel.css"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://detail.1688.com/*",
+        "https://*.1688.com/*"
+      ],
+      "js": [
+        "../src/contents/1688.ts"
+      ],
+      "css": [
+        "../src/content/shared-panel.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "host_permissions": [
+    "https://*.1688.com/*",
+    "https://*.pinduoduo.com/*",
+    "https://mms.pinduoduo.com/*"
+  ]
+}

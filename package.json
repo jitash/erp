@@ -1,0 +1,40 @@
+{
+  "name": "plugin-erp",
+  "displayName": "1688→拼多多 ERP",
+  "version": "1.1.2",
+  "description": "从1688采集商品，一键填充到拼多多发布页",
+  "author": "jitash",
+  "homepage": "https://github.com/jitash/plugin-erp",
+  "scripts": {
+    "dev": "plasmo dev",
+    "build": "plasmo build",
+    "package": "plasmo package"
+  },
+  "dependencies": {
+    "plasmo": "0.50.1",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "sharp": "0.34.5",
+    "xlsx": "0.18.5",
+    "jszip": "3.10.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  },
+  "manifest": {
+    "permissions": [
+      "storage",
+      "activeTab",
+      "scripting",
+      "tabs"
+    ],
+    "host_permissions": [
+      "https://*.1688.com/*",
+      "https://*.pinduoduo.com/*",
+      "https://mms.pinduoduo.com/*"
+    ],
+    "action": {
+      "default_title": "1688→拼多多 ERP（点击注入/刷新悬浮按钮）"
+    }
+  }
+}
